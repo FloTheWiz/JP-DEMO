@@ -1,0 +1,545 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<meta name="robots" content="noindex, nofollow, noarchive, nosnippet">
+	<meta name="googlebot" content="noindex, nofollow, noarchive, nosnippet">
+	<meta name="description" content="Demo website for JP Toolmakers Limited.">
+	<title>JP Toolmakers Limited | Demo</title>
+
+	<style>
+		* {
+			box-sizing: border-box;
+		}
+
+		body {
+			margin: 0 auto;
+			max-width: 960px;
+			padding: 20px;
+			font-family: Arial, Helvetica, sans-serif;
+			font-size: 15px;
+			line-height: 1.5;
+			color: #111;
+			background: #fff;
+		}
+
+		header {
+			border-bottom: 1px solid #ccc;
+			padding-bottom: 12px;
+			margin-bottom: 28px;
+		}
+
+		.row {
+			display: flex;
+			justify-content: space-between;
+			flex-wrap: wrap;
+			gap: 8px;
+			margin-bottom: 10px;
+		}
+
+		nav a {
+			margin-right: 16px;
+			color: #111;
+		}
+
+		section {
+			padding: 24px 0;
+			border-bottom: 1px solid #e5e5e5;
+		}
+
+		h1 { font-size: 28px; margin: 0 0 12px; }
+		h2 { font-size: 20px; margin: 0 0 16px; }
+		h3 { font-size: 16px; margin: 0 0 6px; }
+
+		.cols {
+			display: grid;
+			grid-template-columns: repeat(3, 1fr);
+			gap: 20px;
+		}
+
+		.cols-2 {
+			display: grid;
+			grid-template-columns: 1fr 1fr;
+			gap: 32px;
+			align-items: start;
+		}
+
+		blockquote {
+			margin: 0 0 14px;
+			padding: 12px 16px;
+			border-left: 3px solid #999;
+			background: #f5f5f5;
+		}
+
+		.map-wrap iframe {
+			width: 100%;
+			height: 300px;
+			display: block;
+			border: 1px solid #000;
+		}
+
+		.btn {
+			display: inline-block;
+			padding: 8px 16px;
+			background: #222;
+			color: #fff;
+			text-decoration: none;
+			border: none;
+			cursor: pointer;
+			font: inherit;
+		}
+
+		footer {
+			padding-top: 16px;
+			font-size: 13px;
+			color: #555;
+		}
+
+		/* Desktop: side-by-side hero. */
+		.hero-hybrid {
+			display: grid;
+			grid-template-columns: 1fr 1fr;
+			gap: 2rem;
+			align-items: center;
+			padding: 3rem 0;
+		}
+
+		.hero-content {
+			order: 1;
+		}
+
+		.hero-media {
+			order: 2;
+			position: relative;
+			min-width: 0;
+		}
+
+		.hero-placeholder {
+			aspect-ratio: 4 / 3;
+			background-color: #f0f0f0;
+			border: 2px dashed #999;
+			display: flex;
+			flex-direction: column;
+			justify-content: center;
+			align-items: center;
+			text-align: center;
+			color: #555;
+			padding: 1.5rem;
+		}
+
+		/* Mobile: text overlays the image. */
+		@media (max-width: 768px) {
+			.hero-hybrid {
+				grid-template-columns: 1fr;
+				gap: 0;
+				padding: 0;
+				position: relative;
+				min-height: 360px;
+			}
+
+			.hero-media,
+			.hero-content {
+				grid-column: 1;
+				grid-row: 1;
+			}
+
+			.hero-media {
+				order: 1;
+				min-height: 360px;
+				height: 100%;
+			}
+
+			.hero-placeholder {
+				height: 100%;
+				min-height: 360px;
+				border: none;
+				background-color: #444;
+				color: #bbb;
+				justify-content: flex-end;
+				padding-bottom: 1rem;
+			}
+
+			.hero-media::after {
+				content: "";
+				position: absolute;
+				inset: 0;
+				background: linear-gradient(
+					to top,
+					rgba(0, 0, 0, 0.88) 0%,
+					rgba(0, 0, 0, 0.48) 55%,
+					rgba(0, 0, 0, 0.2) 100%
+				);
+				pointer-events: none;
+			}
+
+			.hero-content {
+				order: 2;
+				position: relative;
+				z-index: 2;
+				align-self: end;
+				padding: 2rem 1.5rem;
+				color: #fff;
+			}
+
+			.hero-content h1 {
+				margin-top: 0;
+				font-size: 1.75rem;
+				line-height: 1.2;
+			}
+
+			.hero-content .btn {
+				background: #fff;
+				color: #111;
+			}
+		}
+
+		@media (max-width: 700px) {
+			.cols,
+			.cols-2 {
+				grid-template-columns: 1fr;
+			}
+		}
+
+		/* Image preview tester. */
+		.hero-media.has-image .hero-placeholder,
+		.hero-placeholder[hidden] {
+			display: none;
+		}
+
+		.hero-test-img {
+			display: none;
+			width: 100%;
+			height: 100%;
+			aspect-ratio: 4 / 3;
+			object-fit: cover;
+		}
+
+		.hero-media.has-image .hero-test-img {
+			display: block;
+		}
+
+		@media (max-width: 768px) {
+			.hero-media.has-image .hero-test-img {
+				position: absolute;
+				inset: 0;
+				aspect-ratio: auto;
+			}
+		}
+
+		.demo-label {
+			position: fixed;
+			top: 12px;
+			right: 12px;
+			z-index: 10000;
+			padding: 5px 9px;
+			background: #222;
+			color: #fff;
+			border: 1px solid #666;
+			font-size: 11px;
+			font-weight: bold;
+			letter-spacing: 0.08em;
+			pointer-events: none;
+		}
+
+		.hero-tester-bar {
+			position: fixed;
+			right: 12px;
+			bottom: 48px;
+			z-index: 9999;
+			width: min(440px, calc(100vw - 24px));
+			padding: 8px 10px;
+			background: rgba(17, 17, 17, 0.94);
+			color: #fff;
+			border: 1px solid #555;
+			font-size: 12px;
+		}
+
+		.hero-tester-controls {
+			display: flex;
+			align-items: flex-start;
+			gap: 6px;
+		}
+
+		.hero-tester-toggle {
+			position: fixed;
+			right: 12px;
+			bottom: 12px;
+			z-index: 10000;
+			padding: 4px 8px;
+			font: inherit;
+			cursor: pointer;
+		}
+
+		.hero-tester-form {
+			display: flex;
+			flex: 1;
+			min-width: 0;
+			gap: 6px;
+		}
+
+		.hero-tester-form.is-hidden {
+			display: none;
+		}
+
+		.hero-tester-controls > button {
+			padding: 4px 8px;
+			font: inherit;
+			cursor: pointer;
+		}
+
+		.hero-tester-form input {
+			flex: 1;
+			min-width: 0;
+			padding: 4px 6px;
+			font: inherit;
+		}
+
+		.hero-tester-form button {
+			padding: 4px 8px;
+			font: inherit;
+			cursor: pointer;
+		}
+
+		.hero-tester-status {
+			margin-top: 4px;
+			color: #ccc;
+		}
+
+		@media (max-width: 480px) {
+			body {
+				padding: 14px;
+			}
+
+			.hero-tester-form {
+				flex-wrap: wrap;
+			}
+
+			.hero-tester-form input {
+				flex-basis: 100%;
+			}
+		}
+	</style>
+</head>
+
+<body>
+	<div class="demo-label" aria-label="Demonstration website">DEMO</div>
+
+	<header>
+		<div class="row">
+			<strong>JP Toolmakers Limited</strong>
+			<span>01858 000 000 | <a href="mailto:hello@jptoolmakers-demo.co.uk">hello@jptoolmakers-demo.co.uk</a></span>
+		</div>
+		<nav aria-label="Main navigation">
+			<a href="#about">About</a>
+			<a href="#capabilities">Capabilities</a>
+			<a href="#testimonials">Feedback</a>
+			<a href="#contact">Contact</a>
+		</nav>
+	</header>
+
+	<main>
+		<section id="about" class="hero-hybrid">
+			<div class="hero-media">
+				<div class="hero-placeholder">
+					<p><strong>[ Image Placeholder ]</strong></p>
+					<p>Workshop / Mould Tool Photo<br>Recommended: 800 × 600px (4:3)</p>
+				</div>
+			</div>
+
+			<div class="hero-content">
+				<h1>Production &amp; Prototype Mould Tools</h1>
+				<p>
+					Established in 1995 and run by John &amp; Parry Smith. JP Toolmakers
+					specialises in the manufacture of production and prototype mould tools for the
+					plastic and rubber industries.
+				</p>
+				<p><a href="mailto:hello@jptoolmakers-demo.co.uk?subject=Tooling%20Enquiry" class="btn">Email Us</a></p>
+			</div>
+		</section>
+
+		<section id="capabilities">
+			<h2>Capabilities</h2>
+			<div class="cols">
+				<div>
+					<h3>Tool Manufacture</h3>
+					<p>Production and prototype mould tools for plastic and rubber components.</p>
+				</div>
+				<div>
+					<h3>Design &amp; CAD</h3>
+					<p>Concept-to-manufacture drawing capabilities, including 3D solid modelling and 2D CAD.</p>
+				</div>
+				<div>
+					<h3>Tool Room</h3>
+					<p>VMX-30 / VMX-50 &amp; VMI vertical machining centres, sparkers, lathes, milling, and drilling.</p>
+				</div>
+			</div>
+		</section>
+
+		<section id="testimonials">
+			<h2>Client Feedback</h2>
+			<blockquote>
+				<p>"This is a quote! I love JP Toolmakers!"</p>
+				<cite>- Customer role / sector</cite>
+			</blockquote>
+			<blockquote>
+				<p>"Hey! Another Quote. I'd recommend these guys!"</p>
+				<cite>- Customer role / sector</cite>
+			</blockquote>
+		</section>
+
+		<section id="contact">
+			<h2>Contact &amp; Location</h2>
+			<div class="cols-2">
+				<div>
+					<p>
+						<strong>Address</strong><br>
+						Unit 42, Industrial Estate<br>
+						Station Road<br>
+						Market Harborough<br>
+						Leicestershire<br>
+						LE16 7XX
+					</p>
+					<p>
+						<strong>Tel:</strong> 01858 000 000<br>
+						<strong>Fax?</strong><br>
+						<strong>Email:</strong> <a href="mailto:hello@jptoolmakers-demo.co.uk">hello@jptoolmakers-demo.co.uk</a>
+					</p>
+					<p><a href="mailto:hello@jptoolmakers-demo.co.uk?subject=Tooling%20Enquiry" class="btn">Send an Email</a></p>
+				</div>
+
+				<div class="map-wrap">
+					<iframe
+						title="Map showing JP Toolmakers location"
+						src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2429.11893110784!2d-0.9403748!3d52.4950867!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x4877710e6a4b06c5%3A0xacde8b7be12b3066!2sM%20J%20Toolmakers%20Ltd!5e0!3m2!1sen!2suk!4v1798040594019!5m2!1sen!2suk"
+						width="600"
+						height="450"
+						allowfullscreen
+						loading="lazy"
+						referrerpolicy="strict-origin-when-cross-origin">
+					</iframe>
+				</div>
+			</div>
+		</section>
+	</main>
+
+	<footer>
+		<p>&copy; 2026 JP Toolmakers Limited</p>
+	</footer>
+
+	<script>
+	(() => {
+		const media = document.querySelector('#about .hero-media');
+		const placeholder = media?.querySelector('.hero-placeholder');
+		if (!media || !placeholder) return;
+
+		const bar = document.createElement('div');
+		bar.className = 'hero-tester-bar';
+		bar.innerHTML = `
+			<div class="hero-tester-controls">
+				<form class="hero-tester-form">
+					<input type="url" name="url" placeholder="Paste image URL or ./assets/test.png" aria-label="Test image URL" required>
+					<button type="submit">Apply</button>
+					<button type="button" data-action="reset">Reset</button>
+				</form>
+			</div>
+			<div class="hero-tester-status" aria-live="polite">Placeholder active (target 800×600 / 4:3)</div>
+            <div class="hero-tester-status" aria-live="polite"><textarea>https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQqGreMZcQJVTAnDhGFlA2dxOFq6c7JEER740iJ8ycF69CfvV9kuBpd54xj</textarea></div>
+		`;
+
+		const input = bar.querySelector('input[name="url"]');
+		const status = bar.querySelector('.hero-tester-status');
+		const form = bar.querySelector('.hero-tester-form');
+		const storageKey = 'jp_hero_test_url';
+
+		const toggleBtn = document.createElement('button');
+		toggleBtn.type = 'button';
+		toggleBtn.className = 'hero-tester-toggle';
+		toggleBtn.textContent = 'Hide';
+		toggleBtn.setAttribute('aria-expanded', 'true');
+
+		let img = media.querySelector('img.hero-test-img');
+		if (!img) {
+			img = document.createElement('img');
+			img.className = 'hero-test-img';
+			img.alt = 'Previewed hero image';
+			media.insertBefore(img, placeholder);
+		}
+
+		function showPlaceholder(message) {
+			img.removeAttribute('src');
+			media.classList.remove('has-image');
+			placeholder.hidden = false;
+			status.textContent = message;
+		}
+
+		function applyUrl(rawUrl, persist = true) {
+			const url = rawUrl.trim();
+			if (!url) return;
+
+			status.textContent = 'Loading…';
+			const probe = new Image();
+
+			probe.onload = () => {
+				img.src = url;
+				media.classList.add('has-image');
+				placeholder.hidden = true;
+
+				const ratio = (probe.naturalWidth / probe.naturalHeight || 0).toFixed(2);
+				const warning = Math.abs(ratio - 4 / 3) > 0.25
+					? ' — aspect mismatch vs 1.33'
+					: '';
+
+				status.textContent = `${probe.naturalWidth}×${probe.naturalHeight} (ratio ${ratio}${warning})`;
+
+				if (persist) {
+					try {
+						localStorage.setItem(storageKey, url);
+					} catch (_) {
+						status.textContent += ' (could not save URL in this browser)';
+					}
+				}
+			};
+
+			probe.onerror = () => {
+				showPlaceholder('Failed to load URL (check the path or whether the host blocks hotlinking)');
+			};
+
+			probe.src = url;
+		}
+
+		form.addEventListener('submit', (event) => {
+			event.preventDefault();
+			applyUrl(input.value);
+		});
+
+		bar.querySelector('[data-action="reset"]').addEventListener('click', () => {
+			try {
+				localStorage.removeItem(storageKey);
+			} catch (_) {}
+
+			input.value = '';
+			showPlaceholder('Placeholder active (target 800×600 / 4:3)');
+		});
+
+		toggleBtn.addEventListener('click', () => {
+			const hidden = !bar.hidden;
+			bar.hidden = hidden;
+			toggleBtn.textContent = hidden ? 'Tester' : 'Hide';
+			toggleBtn.setAttribute('aria-expanded', String(!hidden));
+		});
+
+		document.body.appendChild(bar);
+		document.body.appendChild(toggleBtn);
+
+		try {
+			const savedUrl = localStorage.getItem(storageKey);
+			if (savedUrl) {
+				input.value = savedUrl;
+				applyUrl(savedUrl, false);
+			}
+		} catch (_) {}
+	})();
+	</script>
+</body>
+</html>
